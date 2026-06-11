@@ -13,6 +13,8 @@ def validate_task_description(description):
 def validate_due_date(due_date):
     if len(due_date) == 0:
         raise ValueError("Due date cannot be empty")
+    if len(due_date) != 10:
+        raise ValueError("Invalid date format. Please use YYYY-MM-DD")
     try:
         datetime.strptime(due_date, "%Y-%m-%d")
         return True
